@@ -39,19 +39,13 @@ Cada sección de `index.html` empieza con un comentario grande, por ejemplo `<!-
 <div class="driver__body"><h3 class="driver__name">Pablo</h3><p class="driver__role">Ingeniero de diseño</p></div>
 ```
 
-**Suplentes.** Están en el bloque «Suplentes», justo debajo de las tarjetas del equipo. Para añadir uno, copia una línea y cambia la inicial y el nombre:
+**Fotos del equipo.** Están en `assets/img/equipo/`, dos tamaños por persona (`juan-480.webp` y `juan-800.webp`). Son PNG/WebP con el fondo quitado (transparente), vertical 4:5 de 800 × 1000 px, con los ojos a la misma altura en todas y la parte de abajo fundida a transparente. Así se ven sobre el fondo oscuro de la tarjeta, con el zarpazo detrás. Para cambiar una, sustituye los dos archivos con el mismo nombre y el mismo encuadre.
 
 ```html
-<li class="reserve"><span class="reserve__initial" aria-hidden="true">R</span><span class="reserve__name">Rayan</span><span class="reserve__role">Suplente</span></li>
+<div class="driver__photo" aria-hidden="true"><img src="assets/img/equipo/antonio-480.webp" srcset="assets/img/equipo/antonio-480.webp 480w, assets/img/equipo/antonio-800.webp 800w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 20vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></div>
 ```
 
-**Fotos del equipo.** Guarda la foto en `assets/img/equipo/` (vertical 4:5, unos 800 × 1000 px y menos de 200 KB; mejor `.webp` o `.jpg`) y métela dentro del recuadro de esa persona:
-
-```html
-<div class="driver__photo" aria-hidden="true"><img src="assets/img/equipo/antonio.webp" alt="" width="800" height="1000" loading="lazy"><span class="driver__initial">A</span></div>
-```
-
-La foto sale en blanco y negro para que todas queden iguales, y tapa sola la letra grande. Sois menores: subid fotos solo con permiso de vuestras familias, y solo con el nombre de pila.
+La foto sale en blanco y negro para que todas queden iguales y se pone en color al pasar el ratón. Sois menores: subid fotos solo con permiso de vuestras familias, y solo con el nombre de pila.
 
 **Parrilla de patrocinadores.** Cada casilla es un tipo de patrocinador (P1 Principal, P2 Platino, P3 Oro, P4 Plata, P5 Colaborador y P6 En especie). Cuando un nivel se llene, añade `slot--full` a su casilla y cambia las plazas por «Completo»:
 

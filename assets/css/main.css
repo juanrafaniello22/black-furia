@@ -207,7 +207,7 @@ dl,dd{margin:0}
 .factsheet dd{font-weight:600;font-size:1rem;line-height:1.35;color:var(--chalk)}
 
 /* ---------- equipo ---------- */
-.roster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.75rem,1.4vw,1.25rem)}
+.roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.75rem,1.4vw,1.25rem)}
 .driver{position:relative;display:flex;flex-direction:column;background:var(--carbon-2);border:1px solid var(--line);overflow:hidden;transition:transform .25s ease,border-color .25s ease}
 .driver__photo{position:relative;aspect-ratio:4/5;overflow:hidden;
   background:radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.07),rgba(255,255,255,0) 60%),linear-gradient(180deg,#1d1d22,#111114)}
@@ -220,8 +220,9 @@ dl,dd{margin:0}
 .driver__name{font-family:var(--font-display);font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.05rem,.9rem + .5vw,1.4rem);line-height:1.15;overflow-wrap:anywhere}
 .driver__role{margin-top:.35rem;font-family:var(--font-label);font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--chalk-2)}
 /* foto real: <img> dentro de .driver__photo (4:5, se recorta sola); tapa la inicial y el símbolo */
-.driver__photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.06)}
-.driver__photo:has(img) .driver__initial,.driver__photo:has(img)::before{display:none}
+.driver__photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
+.driver:hover .driver__photo img{filter:grayscale(0) contrast(1.02)}
+.driver__photo:has(img) .driver__initial{display:none}
 .driver__photo::after{z-index:2}
 .driver:hover{transform:translateY(-4px);border-color:rgba(215,38,46,.55)}
 .driver:hover .driver__photo::after{transform:scaleX(1)}
@@ -503,7 +504,10 @@ dl,dd{margin:0}
 @media (max-width:1180px){
   .nav,.site-header__cta{display:none}
   .menu-toggle{display:inline-flex}
-  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* 3 + 2 tarjetas, la segunda fila centrada */
+  .roster{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .roster>.driver{grid-column:span 2}
+  .roster>.driver:nth-child(4){grid-column:2/span 2}
   .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tier--main{grid-column:1/-1}
   .tier--main .tier__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
@@ -530,7 +534,10 @@ dl,dd{margin:0}
 @media (max-width:760px){
   .hero__cells{display:none}
   .hero__mini{display:block}
-  .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 2 + 2 + 1 tarjetas, la última centrada */
+  .roster{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .roster>.driver,.roster>.driver:nth-child(4){grid-column:span 2}
+  .roster>.driver:nth-child(5){grid-column:2/span 2}
   .tiers{grid-template-columns:minmax(0,1fr)}
   .tier--main .tier__list{grid-template-columns:minmax(0,1fr)}
   .factsheet{grid-template-columns:repeat(2,minmax(0,1fr))}
