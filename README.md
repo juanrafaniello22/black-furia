@@ -45,7 +45,7 @@ Cada sección de `index.html` empieza con un comentario grande, por ejemplo `<!-
 <div class="driver__photo" aria-hidden="true"><img src="assets/img/equipo/antonio-480.webp" srcset="assets/img/equipo/antonio-480.webp 480w, assets/img/equipo/antonio-800.webp 800w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 20vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></div>
 ```
 
-La foto sale en blanco y negro para que todas queden iguales y se pone en color al pasar el ratón. Sois menores: subid fotos solo con permiso de vuestras familias, y solo con el nombre de pila.
+Las fotos salen en color. Sois menores: subid fotos solo con permiso de vuestras familias, y solo con el nombre de pila.
 
 **Parrilla de patrocinadores.** Cada casilla es un tipo de patrocinador (P1 Principal, P2 Platino, P3 Oro, P4 Plata, P5 Colaborador y P6 En especie). Cuando un nivel se llene, añade `slot--full` a su casilla y cambia las plazas por «Completo»:
 

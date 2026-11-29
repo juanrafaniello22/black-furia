@@ -220,8 +220,7 @@ dl,dd{margin:0}
 .driver__name{font-family:var(--font-display);font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.05rem,.9rem + .5vw,1.4rem);line-height:1.15;overflow-wrap:anywhere}
 .driver__role{margin-top:.35rem;font-family:var(--font-label);font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--chalk-2)}
 /* foto real: <img> dentro de .driver__photo (4:5, se recorta sola); tapa la inicial y el símbolo */
-.driver__photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
-.driver:hover .driver__photo img{filter:grayscale(0) contrast(1.02)}
+.driver__photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:saturate(.92) contrast(1.03)}
 .driver__photo:has(img) .driver__initial{display:none}
 .driver__photo::after{z-index:2}
 .driver:hover{transform:translateY(-4px);border-color:rgba(215,38,46,.55)}
