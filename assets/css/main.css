@@ -531,6 +531,8 @@ dl,dd{margin:0}
   .hero__side{display:none}
 }
 @media (max-width:760px){
+  .hero__tag-sep{display:none}
+  .hero__tag-pro{display:block;margin-top:.5em}
   .hero__cells{display:none}
   .hero__mini{display:block}
   /* 2 + 2 + 1 tarjetas, la última centrada */
